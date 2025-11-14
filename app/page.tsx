@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import ScrollAnimation from '../components/ScrollAnimation'
-import TiltCard from '../components/TiltCard'
 
 type Platform = 'ios' | 'android' | 'web'
 
@@ -146,11 +145,11 @@ export default function Shoeniverse() {
             <motion.div key={selectedPlatform} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
               {currentData.images.map((image, index) => (
                 <ScrollAnimation key={index} delay={index * 0.1}>
-                  <TiltCard className="mb-12">
-                    <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900 to-zinc-800 p-4">
+                  <div className="mb-12 group">
+                    <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900 to-zinc-800 p-4 transition-all duration-300 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10">
                       <Image src={image.url} alt={image.alt} width={image.width} height={image.height} className="w-full h-auto rounded-lg" unoptimized />
                     </div>
-                  </TiltCard>
+                  </div>
                 </ScrollAnimation>
               ))}
             </motion.div>
